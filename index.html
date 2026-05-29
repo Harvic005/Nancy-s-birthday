@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#1b0e2d" />
+  <meta name="msapplication-TileColor" content="#1b0e2d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nancy BD" />
+  <title>Happy Birthday Nancy!</title>
+  <link rel="icon" type="image/png" href="src/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="src/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="src/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="src/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Nancy's Birthday" />
+  <link rel="manifest" href="src/favicon/site.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <canvas id="loadingConfettiCanvas" class="loading-confetti-canvas"></canvas>
+    <div class="loading-content">
+      <h1>Harvic sent you a birthday present</h1>
+      <button id="openButton">Open it</button>
+    </div>
+  </div>
+  <div class="page-shell">
+    <div class="card">
+      <div class="celebration-stars"></div>
+      <h1>Happy Birthday, Nancy!</h1>
+      <p class="subtitle">A little surprise just for you.</p>
+
+      <div class="gift-area">
+        <div class="cake">
+          <div class="flame"></div>
+          <div class="layers"></div>
+          <div class="layers"></div>
+          <div class="layers"></div>
+        </div>
+        <div class="balloons">
+          <span class="balloon balloon-1"></span>
+          <span class="balloon balloon-2"></span>
+          <span class="balloon balloon-3"></span>
+        </div>
+      </div>
+
+      <button id="wishButton">Make a wish</button>
+      <button id="memoryButton" class="secondary">Birthday message</button>
+      <div class="message" id="message">
+        <p>Happy Birthday, Nancy! May this year be filled with laughter, joy, and all the wonderful things that make your heart sing. Wishing you more love, health, and success than ever before.
+
+May the Lord grant you a joyful and prosperous year, filled with blessings, health, and happiness—just like Psalm 128:1 teaches us.
+
+Happy Birthday, Nancy!</p>
+      </div>
+
+    </div>
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+  <div class="memory-overlay" id="memoryOverlay">
+    <div class="memory-panel">
+      <button class="close-memory" id="closeMemory">×</button>
+      <div class="memory-header">
+        <p>Birthday message</p>
+        <h2>Birthday message</h2>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </div>
+  </div>
+  <audio id="backgroundMusic" src="src/happy_birthday.mp3" preload="auto" loop></audio>
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
